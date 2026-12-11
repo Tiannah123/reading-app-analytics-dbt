@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_families
+    columns:
+      - name: family_id
+        tests: [unique, not_null]
+      - name: acquisition_channel
+        tests:
+          - accepted_values:
+              arguments:
+                values: [paid_social, organic, referral, school_partner, internal]
+  - name: stg_children
+    columns:
+      - name: child_id
+        tests: [unique, not_null]
+      - name: family_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_families')
+                field: family_id
+  - name: stg_subscription_events
+    columns:
+      - name: event_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: [trial_started, paid_started, renewed, cancelled, trial_ended_no_purchase]
+  - name: stg_reading_sessions
+    columns:
+      - name: session_id
+        tests: [unique, not_null]
+      - name: child_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_children')
+                field: child_id

@@ -1,0 +1,8 @@
+reading_app_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: reading_app.duckdb
+      threads: 4
+      extensions: ["icu"]

@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: app
+    description: Raw exports from the app and the billing system (synthetic). Timestamps are UTC.
+    meta:
+      external_location: "data/{name}.csv"
+    tables:
+      - name: families
+      - name: children
+      - name: subscription_events
+      - name: reading_sessions
+      - name: cost_assumptions

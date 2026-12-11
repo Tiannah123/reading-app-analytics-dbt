@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: fct_monthly_unit_economics
+    description: >
+      One row per month (Pacific time). The agreed definitions every dashboard should use.
+      Test accounts are always excluded.
+    columns:
+      - name: month_start
+        tests: [unique, not_null]
+      - name: paying_families
+        description: Families with an active paid plan at the end of the month.
+      - name: mrr_usd
+        description: Monthly recurring revenue at month end. Annual plans count as price / 12.
+      - name: active_readers
+        description: Distinct children (not test accounts) with at least one reading session of 1+ minute in the month, Pacific time. Duplicate session rows are removed first.
+      - name: cost_to_serve_usd
+        description: AI tutor inference + payment processing + support + hosting. Rates are in cost_assumptions.
+      - name: cost_per_active_reader_usd
+        description: cost_to_serve_usd / active_readers. Trial readers are included because they also cost money to serve.
+      - name: gross_margin_pct
+        description: 1 - cost_to_serve_usd / mrr_usd.
+  - name: fct_onboarding_funnel
+    description: Trial funnel by signup month and channel. Only trials that have ended are counted.
+  - name: fct_first_48h_conversion
+    description: Trial-to-paid rate for families whose child read within 48 hours of signup vs not, by channel.
+  - name: fct_monthly_plan_retention
+    description: Share of monthly-plan families still paying N months after their first payment.
